@@ -19,3 +19,11 @@ makepad-objc-sys = { path = "../objc-sys", version = "1.0.0" }
 smallvec = { path = "../smallvec" }
 
 [workspace]
+
+[[test]]
+name = "pool_2d"
+path = "tests/pool_2d.rs"
+
+[[test]]
+name = "upscale_nearest"
+path = "tests/upscale_nearest.rs"

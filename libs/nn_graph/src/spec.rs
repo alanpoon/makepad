@@ -45,8 +45,12 @@ pub struct LayerSpec {
     pub dilation: Option<Vec<i32>>,
     /// relu, relu6, sigmoid, hardswish, or none.
     pub activation: Option<String>,
-    /// upsample only: integer scale factor.
+    /// upsample only: integer scale factor. Used when `out_size` is absent.
     pub factor: Option<i64>,
+    /// upsample only: explicit `[width, height]` target. Needed for resizes
+    /// that are not an integer multiple, such as EfficientDet's BiFPN
+    /// resampling a 3x3 map up to 5x5.
+    pub out_size: Option<Vec<i64>>,
     /// upsample only: nearest (default) or bilinear.
     pub mode: Option<String>,
     /// concat only: dimension index in ggml order, 2 = channels.

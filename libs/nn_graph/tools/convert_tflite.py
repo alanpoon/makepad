@@ -229,21 +229,24 @@ class Converter:
         out_idx = op.Outputs(0)
         src = op.Inputs(0)
         in_shape, out_shape = self.shape(src), self.shape(out_idx)
-        if in_shape[1] == 0 or out_shape[1] % in_shape[1] != 0:
+        if in_shape[1] == 0 or in_shape[2] == 0:
+            raise SystemExit(f"{self.name(out_idx)}: cannot resize an empty tensor")
+        if out_shape[1] < in_shape[1] or out_shape[2] < in_shape[2]:
             raise SystemExit(
-                f"{self.name(out_idx)}: resize {in_shape} -> {out_shape} is not an integer "
-                "upscale, which is all the ggml upscale op supports"
+                f"{self.name(out_idx)}: resize {in_shape} -> {out_shape} shrinks the tensor, "
+                "which the ggml upscale op does not do"
             )
-        self.emit(
-            {
-                "op": "upsample",
-                "inputs": [self.name(src)],
-                "output": self.name(out_idx),
-                "factor": int(out_shape[1] // in_shape[1]),
-                "mode": mode,
-            },
-            out_idx,
-        )
+        layer = {
+            "op": "upsample",
+            "inputs": [self.name(src)],
+            "output": self.name(out_idx),
+            # width, height -- explicit, so non-integer ratios work
+            "out_size": [int(out_shape[2]), int(out_shape[1])],
+            "mode": mode,
+        }
+        if out_shape[1] % in_shape[1] == 0 and out_shape[2] % in_shape[2] == 0:
+            layer["factor"] = int(out_shape[1] // in_shape[1])
+        self.emit(layer, out_idx)
 
     def op_concat(self, op):
         opts = ConcatenationOptions()

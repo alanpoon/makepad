@@ -8,3 +8,7 @@ license = "MIT"
 [dependencies]
 makepad-ggml = { path = "../ggml" }
 makepad-micro-serde = { path = "../micro_serde", version = "1.0.0" }
+
+[[test]]
+name = "upsample_non_integer"
+path = "tests/upsample_non_integer.rs"

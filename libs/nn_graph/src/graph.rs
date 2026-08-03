@@ -154,15 +154,31 @@ fn build_layer(
                     return Err(NnError::Graph(format!("unknown upsample mode {other}")))
                 }
             };
-            ctx.upscale(
-                input(0)?,
-                factor,
-                mode,
-                false,
-                false,
-                BufferUsage::Activations,
-            )
-            .map_err(NnError::Graph)?
+            let src = input(0)?;
+            match layer.out_size.as_ref() {
+                // arbitrary target: the ratio need not be a whole number
+                Some(size) if size.len() == 2 => {
+                    let ne = ctx
+                        .tensor(src)
+                        .ok_or_else(|| NnError::Graph("upsample input vanished".to_string()))?
+                        .ne;
+                    ctx.upscale_ext(
+                        src,
+                        size[0],
+                        size[1],
+                        ne[2],
+                        ne[3],
+                        mode,
+                        false,
+                        false,
+                        BufferUsage::Activations,
+                    )
+                    .map_err(NnError::Graph)?
+                }
+                _ => ctx
+                    .upscale(src, factor, mode, false, false, BufferUsage::Activations)
+                    .map_err(NnError::Graph)?,
+            }
         }
         "activation" => input(0)?,
         // PReLU: relu(x) - slope * relu(-x), which needs no dedicated op

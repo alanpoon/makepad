@@ -33,6 +33,7 @@ workspace.members = [
     "examples/camera",
     "examples/pose_movenet",
     "examples/hand_landmarks",
+    "examples/coco_ssd",
     "libs/nn_graph",
     "examples/windows_blur",
     "examples/floating_panel",
