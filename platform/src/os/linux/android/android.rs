@@ -3163,7 +3163,7 @@ impl Cx {
         self.windows[window_id].is_created = false;
     }
 
-    fn check_android_permission_status(
+    pub(crate) fn check_android_permission_status(
         &self,
         permission: crate::permission::Permission,
     ) -> crate::permission::PermissionStatus {

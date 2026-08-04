@@ -1281,29 +1281,62 @@ impl AndroidCameraAccess {
         self.devices.clear();
         unsafe {
             let mut camera_ids_ptr = std::ptr::null_mut();
-            ACameraManager_getCameraIdList(self.manager, &mut camera_ids_ptr);
+            // Every failure below drops a camera silently, which surfaces to the
+            // app as "no cameras" with nothing to go on. Log each step.
+            let list_status = ACameraManager_getCameraIdList(self.manager, &mut camera_ids_ptr);
+            if list_status != 0 || camera_ids_ptr.is_null() {
+                // Previously this fell through to dereference a null pointer.
+                crate::log!(
+                    "android camera: getCameraIdList failed (status={list_status}, null={})",
+                    camera_ids_ptr.is_null()
+                );
+                return Vec::new();
+            }
             let camera_ids = std::slice::from_raw_parts(
                 (*camera_ids_ptr).cameraIds,
                 (*camera_ids_ptr).numCameras as usize,
             );
+            crate::log!(
+                "android camera: getCameraIdList returned {} camera(s)",
+                camera_ids.len()
+            );
             for i in 0..camera_ids.len() {
                 let camera_id = camera_ids[i];
                 let mut meta_data = std::ptr::null_mut();
-                ACameraManager_getCameraCharacteristics(self.manager, camera_id, &mut meta_data);
+                let chars_status =
+                    ACameraManager_getCameraCharacteristics(self.manager, camera_id, &mut meta_data);
                 let camera_id_str = CStr::from_ptr(camera_id);
+                if chars_status != 0 || meta_data.is_null() {
+                    crate::log!(
+                        "android camera: id {:?} getCameraCharacteristics failed (status={chars_status}) — dropped",
+                        camera_id_str
+                    );
+                    continue;
+                }
 
                 let mut entry = std::mem::zeroed();
-                if ACameraMetadata_getConstEntry(meta_data, ACAMERA_LENS_FACING, &mut entry) != 0 {
+                let facing_status =
+                    ACameraMetadata_getConstEntry(meta_data, ACAMERA_LENS_FACING, &mut entry);
+                if facing_status != 0 {
+                    crate::log!(
+                        "android camera: id {:?} LENS_FACING query failed (status={facing_status}) — dropped",
+                        camera_id_str
+                    );
                     continue;
                 };
 
-                let name = if (*entry.data.u8_) == ACAMERA_LENS_FACING_FRONT {
+                let facing = *entry.data.u8_;
+                let name = if facing == ACAMERA_LENS_FACING_FRONT {
                     "Front Camera"
-                } else if (*entry.data.u8_) == ACAMERA_LENS_FACING_BACK {
+                } else if facing == ACAMERA_LENS_FACING_BACK {
                     "Back Camera"
-                } else if (*entry.data.u8_) == ACAMERA_LENS_FACING_EXTERNAL {
+                } else if facing == ACAMERA_LENS_FACING_EXTERNAL {
                     "External Camera"
                 } else {
+                    crate::log!(
+                        "android camera: id {:?} unknown LENS_FACING={facing} — dropped",
+                        camera_id_str
+                    );
                     continue;
                 };
 
@@ -1321,15 +1354,35 @@ impl AndroidCameraAccess {
                 }
 
                 let mut entry = std::mem::zeroed();
-                ACameraMetadata_getConstEntry(
+                let cfg_status = ACameraMetadata_getConstEntry(
                     meta_data,
                     ACAMERA_SCALER_AVAILABLE_STREAM_CONFIGURATIONS,
                     &mut entry,
                 );
+                if cfg_status != 0 || entry.count == 0 || entry.data.i32_.is_null() {
+                    crate::log!(
+                        "android camera: '{name}' ({:?}) STREAM_CONFIGURATIONS unusable \
+                         (status={cfg_status}, count={}) — dropped",
+                        camera_id_str,
+                        entry.count
+                    );
+                    continue;
+                }
                 let mut formats = Vec::new();
+                // Every raw entry, so a device offering only formats we skip is
+                // distinguishable from one reporting nothing at all.
+                let mut seen_raw = Vec::new();
                 for j in (0..entry.count as isize).step_by(4) {
                     if (*entry.data.i32_.offset(j + 3)) != 0 {
-                        continue;
+                        continue; // input config, not an output we can read
+                    }
+                    if seen_raw.len() < 12 {
+                        seen_raw.push(format!(
+                            "0x{:x} {}x{}",
+                            *entry.data.i32_.offset(j) as u32,
+                            *entry.data.i32_.offset(j + 1),
+                            *entry.data.i32_.offset(j + 2)
+                        ));
                     }
                     let format = *entry.data.i32_.offset(j) as u32;
                     let width = *entry.data.i32_.offset(j + 1);
@@ -1352,6 +1405,14 @@ impl AndroidCameraAccess {
                         });
                     }
                 }
+                crate::log!(
+                    "android camera: '{name}' ({:?}) kept {} of {} output config(s); \
+                     raw: [{}]",
+                    camera_id_str,
+                    formats.len(),
+                    entry.count / 4,
+                    seen_raw.join(", ")
+                );
                 if !formats.is_empty() {
                     let input_id = LiveId::from_str(&format!("{:?}", camera_id_str)).into();
                     let desc = VideoInputDesc {

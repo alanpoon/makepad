@@ -315,6 +315,23 @@ impl CxMediaApi for Cx {
     }
 
     fn use_video_input(&mut self, inputs: &[(VideoInputId, VideoFormatId)]) {
+        // ACameraManager_openCamera needs the CAMERA runtime permission; without
+        // it the open just fails and the app sees no frames and no dialog. Park
+        // the inputs, raise the permission request, and let
+        // `handle_camera_permission_result` replay them once the user answers.
+        // Stopping capture (an empty input list) never needs the permission.
+        if !inputs.is_empty()
+            && self.check_android_permission_status(crate::permission::Permission::Camera)
+                != crate::permission::PermissionStatus::Granted
+        {
+            let request_in_flight = self.pending_video_inputs.is_some();
+            self.pending_video_inputs = Some(inputs.to_vec());
+            if !request_in_flight {
+                self.request_permission(crate::permission::Permission::Camera);
+            }
+            return;
+        }
+        self.pending_video_inputs = None;
         self.os
             .media
             .android_camera()

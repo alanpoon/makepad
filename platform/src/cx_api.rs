@@ -1612,6 +1612,26 @@ impl Cx {
         ) {
             return;
         }
+        // `use_video_input` defers its inputs the same way when the camera
+        // permission is missing; replay them here so the capture starts as soon
+        // as the user allows it.
+        if result.permission == crate::permission::Permission::Camera {
+            if let Some(inputs) = self.pending_video_inputs.take() {
+                match result.status {
+                    crate::permission::PermissionStatus::Granted => {
+                        // The permission is granted now, so this call reaches the
+                        // camera instead of deferring the inputs again.
+                        crate::media_api::CxMediaApi::use_video_input(self, &inputs);
+                    }
+                    _ => {
+                        crate::warning!(
+                            "Camera permission denied, {} video input(s) were not started",
+                            inputs.len()
+                        );
+                    }
+                }
+            }
+        }
         let pending: Vec<_> = self.pending_camera_playbacks.drain(..).collect();
         for p in pending {
             if p.permission != result.permission {
@@ -1841,4 +1861,73 @@ macro_rules! register_component_factory {
                 ),
             );
     };
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::permission::{Permission, PermissionResult, PermissionStatus};
+    use crate::video::{VideoFormatId, VideoInputId};
+
+    fn test_cx() -> Cx {
+        Cx::new(Box::new(|_cx: &mut Cx, _event: &Event| {}))
+    }
+
+    fn pending_inputs() -> Vec<(VideoInputId, VideoFormatId)> {
+        vec![(VideoInputId(live_id!(camera)), VideoFormatId(live_id!(format)))]
+    }
+
+    fn result(permission: Permission, status: PermissionStatus) -> PermissionResult {
+        PermissionResult {
+            permission,
+            request_id: 1,
+            status,
+        }
+    }
+
+    // The granted path is deliberately not covered here: replaying the inputs
+    // calls into the host camera backend, which on macOS asks AVFoundation for
+    // capture access and pops a system dialog mid-test.
+
+    #[test]
+    fn denied_camera_permission_drops_pending_video_inputs() {
+        for status in [
+            PermissionStatus::DeniedCanRetry,
+            PermissionStatus::DeniedPermanent,
+            PermissionStatus::NotDetermined,
+        ] {
+            let mut cx = test_cx();
+            cx.pending_video_inputs = Some(pending_inputs());
+            cx.handle_camera_permission_result(&result(Permission::Camera, status));
+            assert!(
+                cx.pending_video_inputs.is_none(),
+                "pending video inputs should be dropped for {:?}",
+                status
+            );
+        }
+    }
+
+    #[test]
+    fn unrelated_permission_keeps_pending_video_inputs() {
+        let mut cx = test_cx();
+        cx.pending_video_inputs = Some(pending_inputs());
+        cx.handle_camera_permission_result(&result(
+            Permission::AudioInput,
+            PermissionStatus::Granted,
+        ));
+        assert!(cx.pending_video_inputs.is_some());
+    }
+
+    #[test]
+    fn headset_camera_permission_keeps_pending_video_inputs() {
+        // use_video_input always asks for Permission::Camera, so an answer to a
+        // headset-camera request must not consume its pending inputs.
+        let mut cx = test_cx();
+        cx.pending_video_inputs = Some(pending_inputs());
+        cx.handle_camera_permission_result(&result(
+            Permission::HeadsetCamera,
+            PermissionStatus::DeniedPermanent,
+        ));
+        assert!(cx.pending_video_inputs.is_some());
+    }
 }

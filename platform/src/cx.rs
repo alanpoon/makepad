@@ -101,6 +101,12 @@ pub struct Cx {
 
     pub(crate) platform_ops: Vec<CxOsOp>,
     pub(crate) pending_camera_playbacks: Vec<PendingCameraPlayback>,
+    /// Inputs handed to `use_video_input` while the camera permission was still
+    /// missing. Applied once the permission dialog resolves as granted, dropped
+    /// when it resolves as denied. Only populated by platforms that gate the
+    /// camera behind a runtime permission (Android).
+    pub(crate) pending_video_inputs:
+        Option<Vec<(crate::video::VideoInputId, crate::video::VideoFormatId)>>,
 
     pub(crate) new_next_frames: HashSet<NextFrame>,
 
@@ -458,6 +464,7 @@ impl Cx {
             keyboard_shift: 0.0,
             platform_ops: Default::default(),
             pending_camera_playbacks: Vec::new(),
+            pending_video_inputs: None,
             studio_http: "".to_string(),
             new_next_frames: Default::default(),
 
