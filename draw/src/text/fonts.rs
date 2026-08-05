@@ -22,9 +22,19 @@ fn default_slug_new_glyphs_per_redraw(cx: &Cx) -> usize {
 
 fn default_slug_min_dpxs_per_em(cx: &Cx, rasterizer: &Rasterizer) -> f32 {
     match cx.os_type() {
-        OsType::LinuxWindow(_) | OsType::LinuxDirect | OsType::Windows => {
-            rasterizer.msdf_resolution().max_dpxs_per_em
-        }
+        // Below this em size a glyph comes from the MSDF raster atlas; at or above
+        // it, from the SLUG path, which evaluates the glyph's Bezier curves per
+        // pixel in the fragment shader. Leaving the threshold at 0.0 puts *every*
+        // glyph on the SLUG path, which mobile GPUs cannot afford: a CJK glyph
+        // carries several times the curve count of a Latin one, and on a
+        // Snapdragon 660 (Adreno 512) a text-heavy page measured 12.5fps while
+        // scrolling (83ms/frame) -- blanking the labels on that same page took it
+        // to 59fps, i.e. text was the whole cost. Handing normal body text to the
+        // raster atlas, as desktop already does, is what makes it scroll.
+        OsType::LinuxWindow(_)
+        | OsType::LinuxDirect
+        | OsType::Windows
+        | OsType::Android(_) => rasterizer.msdf_resolution().max_dpxs_per_em,
         _ => 0.0,
     }
 }
