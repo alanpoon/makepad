@@ -200,12 +200,19 @@ impl AndroidWebSocket {
     }
 
     fn send_message(&mut self, message: WebSocketMessage) -> Result<(), ()> {
+        // Client-to-server frames MUST be masked (RFC 6455 §5.3), and a server
+        // MUST fail the connection on receiving an unmasked one (§5.1). Sending
+        // these unmasked made the handshake succeed and the connection then die
+        // the moment anything was written: against wss://wss.opencamp.cn/tts the
+        // server delivered its greeting, received our frame and closed, so the
+        // session never advanced past `connected`. `from_len(.., true)` already
+        // generates the random 4-byte key and `build_message` applies it.
         let frame = match &message {
             WebSocketMessage::String(data) => {
                 let header = ServerWebSocketMessageHeader::from_len(
                     data.len(),
                     ServerWebSocketMessageFormat::Text,
-                    false,
+                    true,
                 );
                 WebSocketParser::build_message(header, &data.to_string().into_bytes())
             }
@@ -213,7 +220,7 @@ impl AndroidWebSocket {
                 let header = ServerWebSocketMessageHeader::from_len(
                     data.len(),
                     ServerWebSocketMessageFormat::Binary,
-                    false,
+                    true,
                 );
                 WebSocketParser::build_message(header, data)
             }

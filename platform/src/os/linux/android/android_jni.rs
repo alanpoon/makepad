@@ -1497,6 +1497,19 @@ pub unsafe fn to_java_show_keyboard(visible: bool) {
     ndk_utils::call_void_method!(env, get_activity(), "showKeyboard", "(Z)V", visible as i32);
 }
 
+pub unsafe fn to_java_open_url(url: &str) {
+    let env = attach_jni_env();
+    let url = CString::new(url).unwrap();
+    let url = ((**env).NewStringUTF.unwrap())(env, url.as_ptr());
+    ndk_utils::call_void_method!(
+        env,
+        get_activity(),
+        "openUrl",
+        "(Ljava/lang/String;)V",
+        url
+    );
+}
+
 pub unsafe fn to_java_copy_to_clipboard(content: String) {
     let env = attach_jni_env();
     let content = CString::new(content.clone()).unwrap();

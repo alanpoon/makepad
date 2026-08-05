@@ -1132,6 +1132,9 @@ mod tests {
         );
     }
 
+    // Matches the cfg on the function under test; without it the whole test
+    // binary fails to build for Android.
+    #[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]
     #[test]
     fn excludes_platform_script_and_draw_manifests_from_hot_reload() {
         let excluded = excluded_hot_reload_manifest_paths();

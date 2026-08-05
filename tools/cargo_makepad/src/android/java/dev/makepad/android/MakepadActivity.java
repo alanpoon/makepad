@@ -2099,6 +2099,24 @@ public class MakepadActivity
         });
     }
 
+    /**
+     * Hand a URL to whichever app claims it — normally the browser.
+     *
+     * NEW_TASK because the link opens outside our own task; without it a
+     * non-Activity context (and some launchers) refuse the start. A URL with no
+     * handler throws ActivityNotFoundException, which is a missing browser
+     * rather than a bug worth crashing the app over.
+     */
+    public void openUrl(String url) {
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url));
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+        } catch (Throwable e) {
+            Log.e("Makepad", "openUrl failed for " + url, e);
+        }
+    }
+
     public void copyToClipboard(String content) {
         ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
         // User-facing description of the clipboard content

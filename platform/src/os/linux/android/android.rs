@@ -3023,8 +3023,10 @@ impl CxOsApi for Cx {
             .as_secs_f64()
     }
 
-    fn open_url(&mut self, _url: &str, _in_place: OpenUrlInPlace) {
-        crate::error!("open_url not implemented on this platform");
+    /// Android has no in-place navigation to speak of — the URL always leaves
+    /// for another app — so `in_place` is not meaningful here and is ignored.
+    fn open_url(&mut self, url: &str, _in_place: OpenUrlInPlace) {
+        unsafe { to_java_open_url(url) };
     }
 
     fn in_xr_mode(&self) -> bool {

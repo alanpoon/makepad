@@ -22,14 +22,25 @@ pub struct ACameraMetadata {
 }
 
 pub const ACAMERA_LENS_FACING: u32 = 524293;
-pub const ACAMERA_SENSOR_ORIENTATION: u32 = 393217;
+// ACAMERA_SENSOR_START (14 << 16) + 14. The previous value here (393217) landed
+// in the ACAMERA_HOT_PIXEL section, so the orientation query always failed and
+// every camera reported 0 degrees.
+pub const ACAMERA_SENSOR_ORIENTATION: u32 = 917518;
 pub const ACAMERA_SCALER_AVAILABLE_STREAM_CONFIGURATIONS: u32 = 851978;
 pub const ACAMERA_CONTROL_AE_TARGET_FPS_RANGE: u32 = 65541;
 pub const ACAMERA_JPEG_QUALITY: u32 = 458756;
+pub const ACAMERA_INFO_SUPPORTED_HARDWARE_LEVEL: u32 = 1376256;
 
 pub const ACAMERA_LENS_FACING_FRONT: u8 = 0;
 pub const ACAMERA_LENS_FACING_BACK: u8 = 1;
 pub const ACAMERA_LENS_FACING_EXTERNAL: u8 = 2;
+
+// Note these are not ordered by capability: LIMITED is 0 and LEGACY is 2.
+pub const ACAMERA_INFO_SUPPORTED_HARDWARE_LEVEL_LIMITED: u8 = 0;
+pub const ACAMERA_INFO_SUPPORTED_HARDWARE_LEVEL_FULL: u8 = 1;
+pub const ACAMERA_INFO_SUPPORTED_HARDWARE_LEVEL_LEGACY: u8 = 2;
+pub const ACAMERA_INFO_SUPPORTED_HARDWARE_LEVEL_3: u8 = 3;
+pub const ACAMERA_INFO_SUPPORTED_HARDWARE_LEVEL_EXTERNAL: u8 = 4;
 
 pub const AIMAGE_FORMAT_YUV_420_888: u32 = 35;
 pub const AIMAGE_FORMAT_JPEG: u32 = 256;

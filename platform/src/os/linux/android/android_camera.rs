@@ -21,6 +21,43 @@ pub struct AndroidCameraDevice {
     camera_id_str: CString,
     desc: VideoInputDesc,
     sensor_orientation_degrees: i32,
+    /// `ACAMERA_INFO_SUPPORTED_HARDWARE_LEVEL == LEGACY`: camera2 on this device
+    /// is a shim over the old Camera1 HAL, so it only honours a narrow set of
+    /// stream configurations. See `LEGACY_MAX_STREAM_*` and `start`.
+    is_legacy: bool,
+}
+
+/// LEGACY devices only guarantee stream combinations up to the "PREVIEW" bound
+/// once a second output is attached, i.e. the display resolution or 1080p,
+/// whichever is smaller. We cap the advertised YUV sizes at 1080p so that a
+/// preview surface plus a frame-callback reader stays inside the guarantee.
+/// (The display half of that bound is not applied here; a device whose screen
+/// is smaller than 1080p can still be asked for more than it likes.)
+const LEGACY_MAX_STREAM_WIDTH: usize = 1920;
+const LEGACY_MAX_STREAM_HEIGHT: usize = 1080;
+
+/// Narrow the formats a LEGACY camera advertises down to the ones its Camera1
+/// shim can actually stream, and report how many were removed.
+///
+/// A YUV reader above the PREVIEW bound falls outside every guaranteed LEGACY
+/// combination once a preview surface joins it, and the shim answers that with a
+/// session that configures fine and then never delivers a frame, rather than
+/// with an error. A JPEG output is serviced by the Camera1 still-capture path,
+/// so it cannot back a repeating request at all — but it is kept when it is the
+/// only thing the camera offers, since a bad stream still beats no device.
+fn apply_legacy_format_limits(formats: &mut Vec<VideoFormat>) -> usize {
+    let before = formats.len();
+    formats.retain(|f| {
+        f.pixel_format != VideoPixelFormat::YUV420
+            || (f.width <= LEGACY_MAX_STREAM_WIDTH && f.height <= LEGACY_MAX_STREAM_HEIGHT)
+    });
+    if formats
+        .iter()
+        .any(|f| f.pixel_format == VideoPixelFormat::YUV420)
+    {
+        formats.retain(|f| f.pixel_format != VideoPixelFormat::MJPEG);
+    }
+    before - formats.len()
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -90,6 +127,7 @@ struct CameraStreamNode {
     session: Option<AndroidCaptureSession>,
     preview_window: *mut ANativeWindow,
     needs_image_reader: bool,
+    is_legacy: bool,
 }
 
 pub struct AndroidCaptureSession {
@@ -461,6 +499,7 @@ impl AndroidCaptureSession {
         format: VideoFormat,
         preview_window: Option<*mut ANativeWindow>,
         needs_image_reader: bool,
+        is_legacy: bool,
     ) -> Option<Self> {
         let reader_mode = {
             let guard = dispatch.lock().unwrap();
@@ -469,6 +508,11 @@ impl AndroidCaptureSession {
                 && guard.frame_input_cbs.is_empty()
                 && guard.preview_frame_input_cbs.is_empty()
                 && guard.encoders.is_empty()
+                // The LEGACY Camera1 shim has no GPU-sampleable YUV path, so
+                // AImageReader_newWithUsage(GPU_SAMPLED_IMAGE) either fails
+                // outright or hands back buffers the driver refuses to bind.
+                // Read frames on the CPU there instead.
+                && !is_legacy
             {
                 AndroidImageReaderMode::HardwareBufferYuv
             } else {
@@ -491,14 +535,20 @@ impl AndroidCaptureSession {
         };
         let mut camera_device = std::ptr::null_mut();
 
-        if ACameraManager_openCamera(
+        let open_status = ACameraManager_openCamera(
             manager,
             camera_id.as_ptr(),
             &mut device_callbacks,
             &mut camera_device,
-        ) != 0
-        {
-            crate::log!("Error opening android camera");
+        );
+        if open_status != 0 {
+            crate::log!(
+                "android camera: openCamera({:?}) failed status={open_status} \
+                 (legacy={is_legacy}, {}x{})",
+                camera_id,
+                format.width,
+                format.height
+            );
             let _ = Box::from_raw(capture_context);
             return None;
         };
@@ -782,6 +832,14 @@ impl AndroidCameraAccess {
             .copied()
     }
 
+    fn is_legacy_input(&self, input_id: VideoInputId) -> bool {
+        self.devices
+            .iter()
+            .find(|d| d.desc.input_id == input_id)
+            .map(|d| d.is_legacy)
+            .unwrap_or(false)
+    }
+
     fn camera_id_for_key(&self, key: CameraStreamKey) -> Option<CString> {
         let device = self
             .devices
@@ -931,6 +989,7 @@ impl AndroidCameraAccess {
                     Some(desired_preview_window)
                 },
                 needs_image_reader,
+                node.is_legacy,
             )
         };
     }
@@ -965,6 +1024,7 @@ impl AndroidCameraAccess {
             let Some(format) = self.format_for_key(key) else {
                 continue;
             };
+            let is_legacy = self.is_legacy_input(key.input_id);
             self.streams.insert(
                 key,
                 CameraStreamNode {
@@ -974,6 +1034,7 @@ impl AndroidCameraAccess {
                     session: None,
                     preview_window: std::ptr::null_mut(),
                     needs_image_reader: false,
+                    is_legacy,
                 },
             );
         }
@@ -1353,6 +1414,36 @@ impl AndroidCameraAccess {
                     sensor_orientation_degrees = *orientation_entry.data.i32_;
                 }
 
+                // LEGACY means camera2 here is a shim over the Camera1 HAL, which
+                // is what 2018-era tablets typically ship. Anything it reports has
+                // to be taken with the LEGACY stream-configuration limits applied.
+                let mut level_entry = std::mem::zeroed();
+                let mut hardware_level = ACAMERA_INFO_SUPPORTED_HARDWARE_LEVEL_LIMITED;
+                if ACameraMetadata_getConstEntry(
+                    meta_data,
+                    ACAMERA_INFO_SUPPORTED_HARDWARE_LEVEL,
+                    &mut level_entry,
+                ) == 0
+                    && level_entry.count > 0
+                    && !level_entry.data.u8_.is_null()
+                {
+                    hardware_level = *level_entry.data.u8_;
+                }
+                let is_legacy = hardware_level == ACAMERA_INFO_SUPPORTED_HARDWARE_LEVEL_LEGACY;
+                crate::log!(
+                    "android camera: '{name}' ({:?}) hardware level {} ({})",
+                    camera_id_str,
+                    hardware_level,
+                    match hardware_level {
+                        ACAMERA_INFO_SUPPORTED_HARDWARE_LEVEL_LIMITED => "LIMITED",
+                        ACAMERA_INFO_SUPPORTED_HARDWARE_LEVEL_FULL => "FULL",
+                        ACAMERA_INFO_SUPPORTED_HARDWARE_LEVEL_LEGACY => "LEGACY",
+                        ACAMERA_INFO_SUPPORTED_HARDWARE_LEVEL_3 => "LEVEL_3",
+                        ACAMERA_INFO_SUPPORTED_HARDWARE_LEVEL_EXTERNAL => "EXTERNAL",
+                        _ => "unknown",
+                    }
+                );
+
                 let mut entry = std::mem::zeroed();
                 let cfg_status = ACameraMetadata_getConstEntry(
                     meta_data,
@@ -1405,6 +1496,13 @@ impl AndroidCameraAccess {
                         });
                     }
                 }
+                if is_legacy {
+                    let dropped = apply_legacy_format_limits(&mut formats);
+                    crate::log!(
+                        "android camera: '{name}' ({:?}) LEGACY limits dropped {dropped} format(s)",
+                        camera_id_str,
+                    );
+                }
                 crate::log!(
                     "android camera: '{name}' ({:?}) kept {} of {} output config(s); \
                      raw: [{}]",
@@ -1424,6 +1522,7 @@ impl AndroidCameraAccess {
                         camera_id_str: camera_id_str.into(),
                         desc,
                         sensor_orientation_degrees,
+                        is_legacy,
                     });
                 }
                 ACameraMetadata_free(meta_data);
@@ -1439,5 +1538,63 @@ impl AndroidCameraAccess {
             descs.push(device.desc.clone());
         }
         descs
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn format(pixel_format: VideoPixelFormat, width: usize, height: usize) -> VideoFormat {
+        VideoFormat {
+            format_id: LiveId::from_str(&format!("{width}x{height}{pixel_format:?}")).into(),
+            width,
+            height,
+            frame_rate: None,
+            pixel_format,
+        }
+    }
+
+    #[test]
+    fn legacy_limits_drop_yuv_above_the_preview_bound() {
+        let mut formats = vec![
+            format(VideoPixelFormat::YUV420, 640, 480),
+            format(VideoPixelFormat::YUV420, 1920, 1080),
+            format(VideoPixelFormat::YUV420, 3264, 2448),
+        ];
+        assert_eq!(apply_legacy_format_limits(&mut formats), 1);
+        assert_eq!(formats.len(), 2);
+        assert!(formats.iter().all(|f| f.width <= LEGACY_MAX_STREAM_WIDTH));
+    }
+
+    #[test]
+    fn legacy_limits_drop_jpeg_when_yuv_survives() {
+        let mut formats = vec![
+            format(VideoPixelFormat::YUV420, 1280, 720),
+            format(VideoPixelFormat::MJPEG, 3264, 2448),
+        ];
+        assert_eq!(apply_legacy_format_limits(&mut formats), 1);
+        assert_eq!(formats.len(), 1);
+        assert_eq!(formats[0].pixel_format, VideoPixelFormat::YUV420);
+    }
+
+    #[test]
+    fn legacy_limits_keep_jpeg_as_a_last_resort() {
+        // Dropping the only format would drop the whole camera from the device
+        // list, which is worse than a stream that streams badly.
+        let mut formats = vec![format(VideoPixelFormat::MJPEG, 3264, 2448)];
+        assert_eq!(apply_legacy_format_limits(&mut formats), 0);
+        assert_eq!(formats.len(), 1);
+    }
+
+    #[test]
+    fn legacy_limits_keep_jpeg_when_every_yuv_size_is_too_large() {
+        let mut formats = vec![
+            format(VideoPixelFormat::YUV420, 4000, 3000),
+            format(VideoPixelFormat::MJPEG, 4000, 3000),
+        ];
+        assert_eq!(apply_legacy_format_limits(&mut formats), 1);
+        assert_eq!(formats.len(), 1);
+        assert_eq!(formats[0].pixel_format, VideoPixelFormat::MJPEG);
     }
 }

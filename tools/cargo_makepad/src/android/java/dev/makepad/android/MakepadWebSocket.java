@@ -169,7 +169,7 @@ public class MakepadWebSocket {
             "Host: " + hostHeader + "\r\n" +
             "Upgrade: websocket\r\n" +
             "Connection: Upgrade\r\n" +
-            "Sec-WebSocket-Key: " + this.randomStringKey(22) + "==\r\n" +
+            "Sec-WebSocket-Key: " + newWebSocketKey() + "\r\n" +
             "Sec-WebSocket-Version: 13\r\n" +
             "Accept-Encoding: gzip, deflate\r\n" +
             "Accept-Language: en-US,en;q=0.9,es;q=0.8\r\n" +
@@ -180,6 +180,23 @@ public class MakepadWebSocket {
             //Log.d("Makepad", "content: " + content);
 
         return content;
+    }
+
+    /**
+     * A fresh `Sec-WebSocket-Key`: RFC 6455 §4.1 requires the base64 encoding of
+     * a 16-byte nonce.
+     *
+     * This used to be 22 characters drawn from a base64**url** alphabet with
+     * "==" appended. `-` and `_` are not valid standard base64, so any server
+     * that actually decodes the key answers `400 Bad Request` — and because the
+     * characters were random, only about half of all handshakes contained one.
+     * That is what made the failure look device- or network-specific rather than
+     * like the coin flip it was: 1 - (62/64)^22 is roughly 50%.
+     */
+    private static String newWebSocketKey() {
+        byte[] nonce = new byte[16];
+        new java.security.SecureRandom().nextBytes(nonce);
+        return android.util.Base64.encodeToString(nonce, android.util.Base64.NO_WRAP);
     }
 
     private static final String ALLOWED_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
