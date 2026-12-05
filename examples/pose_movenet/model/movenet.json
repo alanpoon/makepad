@@ -1,0 +1,1862 @@
+{
+ "name": "movenet_lightning_f16",
+ "input_width": 192,
+ "input_height": 192,
+ "input_scale": 255.0,
+ "input_bias": 0.0,
+ "layers": [
+  {
+   "op": "constant",
+   "inputs": [],
+   "output": "sub.const1",
+   "weight": "sub.const1"
+  },
+  {
+   "op": "sub",
+   "inputs": [
+    "image",
+    "sub.const1"
+   ],
+   "output": "sub"
+  },
+  {
+   "op": "constant",
+   "inputs": [],
+   "output": "truediv_1;truediv_1/y1.const1",
+   "weight": "truediv_1;truediv_1/y1.const1"
+  },
+  {
+   "op": "mul",
+   "inputs": [
+    "sub",
+    "truediv_1;truediv_1/y1.const1"
+   ],
+   "output": "truediv_1;truediv_1/y1"
+  },
+  {
+   "op": "constant",
+   "inputs": [],
+   "output": "sub_1.const1",
+   "weight": "sub_1.const1"
+  },
+  {
+   "op": "sub",
+   "inputs": [
+    "truediv_1;truediv_1/y1",
+    "sub_1.const1"
+   ],
+   "output": "sub_1"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "sub_1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/Conv1_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/bn_Conv1/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/Conv1/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/Conv1_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/bn_Conv1/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/Conv1/Conv2D.weight",
+   "stride": [
+    2,
+    2
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "pad_lrtb": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/Conv1_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/bn_Conv1/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/Conv1/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/Conv1_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/bn_Conv1/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/Conv1/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_project/Conv2D1.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/expanded_conv_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_expand/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_expand/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_expand/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_expand/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d.weight",
+   "stride": [
+    2,
+    2
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "pad_lrtb": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_project/Conv2D1.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_expand/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_expand/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_expand/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_expand/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_depthwise/depthwise",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_depthwise/depthwise.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_depthwise/depthwise.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_depthwise/depthwise"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_project/Conv2D1.bias"
+  },
+  {
+   "op": "add",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_project/Conv2D1",
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_add/add"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_add/add"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_3/BiasAdd;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_3/Conv2D;conv2d_3/bias1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_3/BiasAdd;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_3/Conv2D;conv2d_3/bias1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_3/BiasAdd;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_3/Conv2D;conv2d_3/bias1.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_2_add/add"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_expand/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_expand/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_expand/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_expand/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise/depthwise",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise/depthwise.weight",
+   "stride": [
+    2,
+    2
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "pad_lrtb": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise/depthwise.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_depthwise/depthwise"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_project/Conv2D1.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_expand/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_expand/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_expand/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_expand/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_project/Conv2D1.bias"
+  },
+  {
+   "op": "add",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_3_project/Conv2D1",
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_add/add"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_add/add"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_expand/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_expand/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_expand/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_expand/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_depthwise/depthwise",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_depthwise/depthwise.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_depthwise/depthwise.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_depthwise/depthwise"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_project/Conv2D1.bias"
+  },
+  {
+   "op": "add",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_4_add/add",
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_add/add"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_add/add"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_2/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_2/Conv2D;conv2d_2/bias1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_2/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_2/Conv2D;conv2d_2/bias1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_2/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_2/Conv2D;conv2d_2/bias1.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_5_add/add"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_expand/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_expand/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_expand/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_expand/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise.weight",
+   "stride": [
+    2,
+    2
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "pad_lrtb": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_depthwise/depthwise"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_project/Conv2D1.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_expand/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_expand/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_expand/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_expand/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_depthwise/depthwise",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_depthwise/depthwise.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_depthwise/depthwise.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_depthwise/depthwise"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_project/Conv2D1.bias"
+  },
+  {
+   "op": "add",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_6_project/Conv2D1",
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_add/add"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_add/add"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_expand/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_expand/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_expand/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_expand/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_depthwise/depthwise",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_depthwise/depthwise.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_depthwise/depthwise.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_depthwise/depthwise"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_project/Conv2D1.bias"
+  },
+  {
+   "op": "add",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_7_add/add",
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_add/add"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_add/add"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_expand/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_expand/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_expand/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_expand/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_depthwise/depthwise",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_depthwise/depthwise.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_depthwise/depthwise.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_depthwise/depthwise"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_project/Conv2D1.bias"
+  },
+  {
+   "op": "add",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_8_add/add",
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_add/add"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_add/add"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_1/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_1/Conv2D;conv2d_1/bias1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_1/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_1/Conv2D;conv2d_1/bias1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_1/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_1/Conv2D;conv2d_1/bias1.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_9_add/add"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_expand/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_expand/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_expand/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_expand/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_depthwise/depthwise"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_project/Conv2D1.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_expand/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_expand/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_expand/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_expand/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_depthwise/depthwise",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_depthwise/depthwise.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_depthwise/depthwise.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_depthwise/depthwise"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_project/Conv2D1.bias"
+  },
+  {
+   "op": "add",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_10_project/Conv2D1",
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_add/add"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_add/add"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_expand/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_expand/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_expand/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_expand/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_depthwise/depthwise",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_depthwise/depthwise.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_depthwise/depthwise.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_depthwise/depthwise"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_project/Conv2D1.bias"
+  },
+  {
+   "op": "add",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_11_add/add",
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_project_BN/FusedBatchNormV3;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_add/add"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_12_add/add"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_expand/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_expand/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_expand/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_expand/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise.weight",
+   "stride": [
+    2,
+    2
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "pad_lrtb": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_depthwise/depthwise"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project/Conv2D;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project/Conv2D;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project/Conv2D;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_project/Conv2D1.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project/Conv2D;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_expand/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_expand/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_expand/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_expand/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_depthwise/depthwise",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_depthwise/depthwise.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_depthwise/depthwise.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_depthwise/depthwise"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project/Conv2D;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project/Conv2D;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project/Conv2D;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_project/Conv2D1.bias"
+  },
+  {
+   "op": "add",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project/Conv2D;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_13_project/Conv2D1",
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project/Conv2D;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_add/add"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_add/add"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_expand/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_expand/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_expand/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_expand/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project/Conv2D1.bias"
+  },
+  {
+   "op": "add",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_14_add/add",
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_add/add"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_15_add/add"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_expand/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_expand/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_expand/Conv2D.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_expand_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_expand_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_expand/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_depthwise/depthwise"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_project/Conv2D1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_project/Conv2D1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_project/Conv2D1.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_project_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_16_project/Conv2D1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/out_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/Conv_1_bn/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/Conv_1/Conv2D",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/out_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/Conv_1_bn/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/Conv_1/Conv2D.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu6",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/out_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/Conv_1_bn/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/Conv_1/Conv2D.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/model/out_relu/Relu6;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/Conv_1_bn/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/Conv_1/Conv2D"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d/Conv2D;conv2d/bias1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d/Conv2D;conv2d/bias1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d/Conv2D;conv2d/bias1.bias"
+  },
+  {
+   "op": "upsample",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d/Conv2D;conv2d/bias1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/up_sampling2d/resize/ResizeBilinear",
+   "factor": 2,
+   "mode": "bilinear"
+  },
+  {
+   "op": "add",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/up_sampling2d/resize/ResizeBilinear",
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_1/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_1/Conv2D;conv2d_1/bias1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/tf.__operators__.add/AddV2"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/tf.__operators__.add/AddV2"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise2",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise2.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise2.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d/depthwise2"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/re_lu/Relu;center_net_mobile_net_v2fpn_feature_extractor/model_1/batch_normalization/FusedBatchNormV3;separable_conv2d/bias;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/re_lu/Relu;center_net_mobile_net_v2fpn_feature_extractor/model_1/batch_normalization/FusedBatchNormV3;separable_conv2d/bias;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/re_lu/Relu;center_net_mobile_net_v2fpn_feature_extractor/model_1/batch_normalization/FusedBatchNormV3;separable_conv2d/bias;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d1.bias"
+  },
+  {
+   "op": "upsample",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/re_lu/Relu;center_net_mobile_net_v2fpn_feature_extractor/model_1/batch_normalization/FusedBatchNormV3;separable_conv2d/bias;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d/separable_conv2d1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/up_sampling2d_1/resize/ResizeBilinear",
+   "factor": 2,
+   "mode": "bilinear"
+  },
+  {
+   "op": "add",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/up_sampling2d_1/resize/ResizeBilinear",
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_2/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_2/Conv2D;conv2d_2/bias1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/tf.__operators__.add_1/AddV2"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/tf.__operators__.add_1/AddV2"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise2",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise2.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise2.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d/depthwise2"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/re_lu_1/Relu;center_net_mobile_net_v2fpn_feature_extractor/model_1/batch_normalization_1/FusedBatchNormV3;separable_conv2d_1/bias;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/BiasAdd;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/re_lu_1/Relu;center_net_mobile_net_v2fpn_feature_extractor/model_1/batch_normalization_1/FusedBatchNormV3;separable_conv2d_1/bias;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/BiasAdd;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/re_lu_1/Relu;center_net_mobile_net_v2fpn_feature_extractor/model_1/batch_normalization_1/FusedBatchNormV3;separable_conv2d_1/bias;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/BiasAdd;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d1.bias"
+  },
+  {
+   "op": "upsample",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/re_lu_1/Relu;center_net_mobile_net_v2fpn_feature_extractor/model_1/batch_normalization_1/FusedBatchNormV3;separable_conv2d_1/bias;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/BiasAdd;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_1/separable_conv2d1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/up_sampling2d_2/resize/ResizeBilinear",
+   "factor": 2,
+   "mode": "bilinear"
+  },
+  {
+   "op": "add",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/up_sampling2d_2/resize/ResizeBilinear",
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_3/BiasAdd;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/conv2d_3/Conv2D;conv2d_3/bias1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/tf.__operators__.add_2/AddV2"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/tf.__operators__.add_2/AddV2"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/separable_conv2d/depthwise1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/separable_conv2d/depthwise1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/separable_conv2d/depthwise1.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/separable_conv2d/depthwise1"
+   ],
+   "output": "center_net_mobile_net_v2fpn_feature_extractor/model_1/re_lu_2/Relu;center_net_mobile_net_v2fpn_feature_extractor/model_1/batch_normalization_2/FusedBatchNormV3;separable_conv2d_2/bias;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/BiasAdd;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/separable_conv2d1",
+   "weight": "center_net_mobile_net_v2fpn_feature_extractor/model_1/re_lu_2/Relu;center_net_mobile_net_v2fpn_feature_extractor/model_1/batch_normalization_2/FusedBatchNormV3;separable_conv2d_2/bias;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/BiasAdd;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/separable_conv2d1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu",
+   "bias": "center_net_mobile_net_v2fpn_feature_extractor/model_1/re_lu_2/Relu;center_net_mobile_net_v2fpn_feature_extractor/model_1/batch_normalization_2/FusedBatchNormV3;separable_conv2d_2/bias;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/BiasAdd;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/separable_conv2d1.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/re_lu_2/Relu;center_net_mobile_net_v2fpn_feature_extractor/model_1/batch_normalization_2/FusedBatchNormV3;separable_conv2d_2/bias;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/BiasAdd;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/separable_conv2d1"
+   ],
+   "output": "center_0/separable_conv2d_3/separable_conv2d/depthwise1",
+   "weight": "center_0/separable_conv2d_3/separable_conv2d/depthwise1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_0/separable_conv2d_3/separable_conv2d/depthwise1.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_0/separable_conv2d_3/separable_conv2d/depthwise1"
+   ],
+   "output": "center_0/re_lu_3/Relu;center_0/separable_conv2d_3/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_0/separable_conv2d_3/separable_conv2d;separable_conv2d_3/bias",
+   "weight": "center_0/re_lu_3/Relu;center_0/separable_conv2d_3/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_0/separable_conv2d_3/separable_conv2d;separable_conv2d_3/bias.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu",
+   "bias": "center_0/re_lu_3/Relu;center_0/separable_conv2d_3/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_0/separable_conv2d_3/separable_conv2d;separable_conv2d_3/bias.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "center_0/re_lu_3/Relu;center_0/separable_conv2d_3/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;center_0/separable_conv2d_3/separable_conv2d;separable_conv2d_3/bias"
+   ],
+   "output": "center_0/conv2d_4/BiasAdd;center_0/conv2d_4/Conv2D;conv2d_4/bias1",
+   "weight": "center_0/conv2d_4/BiasAdd;center_0/conv2d_4/Conv2D;conv2d_4/bias1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "center_0/conv2d_4/BiasAdd;center_0/conv2d_4/Conv2D;conv2d_4/bias1.bias"
+  },
+  {
+   "op": "activation",
+   "inputs": [
+    "center_0/conv2d_4/BiasAdd;center_0/conv2d_4/Conv2D;conv2d_4/bias1"
+   ],
+   "output": "Sigmoid_1",
+   "activation": "sigmoid"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/re_lu_2/Relu;center_net_mobile_net_v2fpn_feature_extractor/model_1/batch_normalization_2/FusedBatchNormV3;separable_conv2d_2/bias;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/BiasAdd;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/separable_conv2d1"
+   ],
+   "output": "kpt_heatmap_0/separable_conv2d_4/separable_conv2d/depthwise1",
+   "weight": "kpt_heatmap_0/separable_conv2d_4/separable_conv2d/depthwise1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "kpt_heatmap_0/separable_conv2d_4/separable_conv2d/depthwise1.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "kpt_heatmap_0/separable_conv2d_4/separable_conv2d/depthwise1"
+   ],
+   "output": "kpt_heatmap_0/re_lu_4/Relu;kpt_heatmap_0/separable_conv2d_4/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;kpt_heatmap_0/separable_conv2d_4/separable_conv2d;separable_conv2d_4/bias",
+   "weight": "kpt_heatmap_0/re_lu_4/Relu;kpt_heatmap_0/separable_conv2d_4/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;kpt_heatmap_0/separable_conv2d_4/separable_conv2d;separable_conv2d_4/bias.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu",
+   "bias": "kpt_heatmap_0/re_lu_4/Relu;kpt_heatmap_0/separable_conv2d_4/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;kpt_heatmap_0/separable_conv2d_4/separable_conv2d;separable_conv2d_4/bias.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "kpt_heatmap_0/re_lu_4/Relu;kpt_heatmap_0/separable_conv2d_4/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;kpt_heatmap_0/separable_conv2d_4/separable_conv2d;separable_conv2d_4/bias"
+   ],
+   "output": "kpt_heatmap_0/conv2d_5/BiasAdd;kpt_heatmap_0/conv2d_5/Conv2D;conv2d_5/bias1",
+   "weight": "kpt_heatmap_0/conv2d_5/BiasAdd;kpt_heatmap_0/conv2d_5/Conv2D;conv2d_5/bias1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "kpt_heatmap_0/conv2d_5/BiasAdd;kpt_heatmap_0/conv2d_5/Conv2D;conv2d_5/bias1.bias"
+  },
+  {
+   "op": "activation",
+   "inputs": [
+    "kpt_heatmap_0/conv2d_5/BiasAdd;kpt_heatmap_0/conv2d_5/Conv2D;conv2d_5/bias1"
+   ],
+   "output": "Sigmoid",
+   "activation": "sigmoid"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/re_lu_2/Relu;center_net_mobile_net_v2fpn_feature_extractor/model_1/batch_normalization_2/FusedBatchNormV3;separable_conv2d_2/bias;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/BiasAdd;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/separable_conv2d1"
+   ],
+   "output": "kpt_offset_0/separable_conv2d_6/separable_conv2d/depthwise1",
+   "weight": "kpt_offset_0/separable_conv2d_6/separable_conv2d/depthwise1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "kpt_offset_0/separable_conv2d_6/separable_conv2d/depthwise1.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "kpt_offset_0/separable_conv2d_6/separable_conv2d/depthwise1"
+   ],
+   "output": "kpt_offset_0/re_lu_6/Relu;kpt_offset_0/separable_conv2d_6/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;kpt_offset_0/separable_conv2d_6/separable_conv2d;separable_conv2d_6/bias",
+   "weight": "kpt_offset_0/re_lu_6/Relu;kpt_offset_0/separable_conv2d_6/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;kpt_offset_0/separable_conv2d_6/separable_conv2d;separable_conv2d_6/bias.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu",
+   "bias": "kpt_offset_0/re_lu_6/Relu;kpt_offset_0/separable_conv2d_6/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;kpt_offset_0/separable_conv2d_6/separable_conv2d;separable_conv2d_6/bias.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "kpt_offset_0/re_lu_6/Relu;kpt_offset_0/separable_conv2d_6/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;kpt_offset_0/separable_conv2d_6/separable_conv2d;separable_conv2d_6/bias"
+   ],
+   "output": "kpt_offset_0/conv2d_7/BiasAdd;kpt_regress_0/conv2d_6/Conv2D;kpt_offset_0/conv2d_7/Conv2D;conv2d_7/bias1",
+   "weight": "kpt_offset_0/conv2d_7/BiasAdd;kpt_regress_0/conv2d_6/Conv2D;kpt_offset_0/conv2d_7/Conv2D;conv2d_7/bias1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "kpt_offset_0/conv2d_7/BiasAdd;kpt_regress_0/conv2d_6/Conv2D;kpt_offset_0/conv2d_7/Conv2D;conv2d_7/bias1.bias"
+  },
+  {
+   "op": "dwconv2d",
+   "inputs": [
+    "center_net_mobile_net_v2fpn_feature_extractor/model_1/re_lu_2/Relu;center_net_mobile_net_v2fpn_feature_extractor/model_1/batch_normalization_2/FusedBatchNormV3;separable_conv2d_2/bias;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/BiasAdd;kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise;center_net_mobile_net_v2fpn_feature_extractor/model_1/separable_conv2d_2/separable_conv2d1"
+   ],
+   "output": "kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise2",
+   "weight": "kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise2.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    1,
+    1
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise2.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "kpt_regress_0/separable_conv2d_5/separable_conv2d/depthwise2"
+   ],
+   "output": "kpt_regress_0/re_lu_5/Relu;kpt_regress_0/separable_conv2d_5/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;separable_conv2d_5/bias",
+   "weight": "kpt_regress_0/re_lu_5/Relu;kpt_regress_0/separable_conv2d_5/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;separable_conv2d_5/bias.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "relu",
+   "bias": "kpt_regress_0/re_lu_5/Relu;kpt_regress_0/separable_conv2d_5/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;separable_conv2d_5/bias.bias"
+  },
+  {
+   "op": "conv2d",
+   "inputs": [
+    "kpt_regress_0/re_lu_5/Relu;kpt_regress_0/separable_conv2d_5/BiasAdd;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise_BN/FusedBatchNormV3;center_net_mobile_net_v2fpn_feature_extractor/model_1/model/block_1_depthwise/depthwise;kpt_regress_0/separable_conv2d_5/separable_conv2d;separable_conv2d_5/bias"
+   ],
+   "output": "kpt_regress_0/conv2d_6/BiasAdd;kpt_regress_0/conv2d_6/Conv2D;conv2d_6/bias1",
+   "weight": "kpt_regress_0/conv2d_6/BiasAdd;kpt_regress_0/conv2d_6/Conv2D;conv2d_6/bias1.weight",
+   "stride": [
+    1,
+    1
+   ],
+   "pad": [
+    0,
+    0
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "activation": "none",
+   "bias": "kpt_regress_0/conv2d_6/BiasAdd;kpt_regress_0/conv2d_6/Conv2D;conv2d_6/bias1.bias"
+  }
+ ],
+ "outputs": {
+  "heatmap": "Sigmoid",
+  "center": "Sigmoid_1",
+  "regress": "kpt_regress_0/conv2d_6/BiasAdd;kpt_regress_0/conv2d_6/Conv2D;conv2d_6/bias1",
+  "offset": "kpt_offset_0/conv2d_7/BiasAdd;kpt_regress_0/conv2d_6/Conv2D;kpt_offset_0/conv2d_7/Conv2D;conv2d_7/bias1"
+ }
+}
